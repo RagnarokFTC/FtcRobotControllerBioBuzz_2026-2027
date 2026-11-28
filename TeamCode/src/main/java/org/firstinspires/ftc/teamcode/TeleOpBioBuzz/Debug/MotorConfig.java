@@ -36,10 +36,10 @@ public class MotorConfig extends OpMode {
         MotorConfig2.setDirection(DcMotorEx.Direction.REVERSE);
 
         MotorConfig1.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
-        MotorConfig2.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+       MotorConfig2.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
 
-        MotorConfig1.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        MotorConfig2.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        MotorConfig1.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        MotorConfig2.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
 
         ServoELegal1 = hardwareMap.get(Servo.class, "ServoDebug1");
         ServoELegal2 = hardwareMap.get(Servo.class, "ServoDebug2");
@@ -57,11 +57,7 @@ public class MotorConfig extends OpMode {
 
         start = false;
 
-        Velocidade1 = MotorConfig1.getVelocity();
-        Velocidade2 = MotorConfig2.getVelocity();
 
-        RPM1 = (Velocidade1 * 60)/ TicksperRevolutionHDHEX;
-        RPM2 = (Velocidade2 * 60)/ TicksperRevolutionHDHEX;
 
         ServoELegal1.setDirection(Servo.Direction.FORWARD);
         ServoELegal2.setDirection(Servo.Direction.REVERSE);
@@ -108,6 +104,13 @@ public class MotorConfig extends OpMode {
             RotacaoServo();
             ReverseMotor();
             ReverseServo();
+
+            Velocidade1 = MotorConfig1.getVelocity();
+            Velocidade2 = MotorConfig2.getVelocity();
+
+            RPM1 = (Velocidade1 * 60)/ TicksperRevolutionHDHEX;
+            RPM2 = (Velocidade2 * 60)/ TicksperRevolutionHDHEX;
+
             TelemetryMotor();// ativa o sistema de telemetria
             TelemetryServo();
         }
@@ -142,14 +145,14 @@ public class MotorConfig extends OpMode {
                     Wait(200);
                 }
 
-                if (gamepad2.dpad_right) {
+                else if (gamepad2.dpad_right) {
 
                     MotorConfig2.setPower(Math.min(Math.abs(MotorConfig2.getPower()) + 0.05, 1) * MaisouMenosMotor);
                     SettingPower2 = MaisSettingPower2; //garante que a potência colocada no motor seja a mesmo da variavel
                     Wait(200);
                 }
 
-                if (!gamepad2.dpad_left && !gamepad2.dpad_right) {
+                else if (!gamepad2.dpad_left && !gamepad2.dpad_right) {
                     MotorConfig1.setPower(Math.min(Math.abs(MotorConfig1.getPower()) + 0.05, 1) * MaisouMenosMotor);
                     MotorConfig2.setPower(Math.min(Math.abs(MotorConfig2.getPower()) + 0.05, 1) * MaisouMenosMotor);
                     SettingPower1 = MaisSettingPower1;
@@ -162,11 +165,11 @@ public class MotorConfig extends OpMode {
                     SettingPower1 = MaisSettingPower1;//Caso o motor não esteja ligado ele aumenta a variavel
                     Wait(200);
                 }
-                if (gamepad2.dpad_right){
+                else if (gamepad2.dpad_right){
                     SettingPower2 = MaisSettingPower2;
                     Wait(200);
                 }
-                if (!gamepad2.dpad_right && !gamepad2.dpad_left){
+                else if (!gamepad2.dpad_right && !gamepad2.dpad_left){
                     SettingPower1 = MaisSettingPower1;
                     SettingPower2 = MaisSettingPower2;
                     Wait(200);
@@ -184,13 +187,13 @@ public class MotorConfig extends OpMode {
                     Wait(200);
                 }
 
-                if (gamepad2.dpad_right) {
+                else if (gamepad2.dpad_right) {
                     MotorConfig2.setPower(Math.max(Math.abs(MotorConfig2.getPower()) - 0.05, 0) * MaisouMenosMotor);
                     SettingPower2 = MenosSettingPower2;
                     Wait(200);
                 }
 
-                if (!gamepad2.dpad_left && !gamepad2.dpad_right){
+                else if (!gamepad2.dpad_left && !gamepad2.dpad_right){
                     MotorConfig1.setPower(Math.max(Math.abs(MotorConfig1.getPower()) - 0.05, 0) * MaisouMenosMotor);
                     MotorConfig2.setPower(Math.max(Math.abs(MotorConfig2.getPower()) - 0.05, 0) * MaisouMenosMotor);
                     SettingPower1 = MenosSettingPower1;
@@ -204,11 +207,11 @@ public class MotorConfig extends OpMode {
                     SettingPower1 = MenosSettingPower1;
                     Wait(200);
                 }
-                if (gamepad2.dpad_right){
+                else if (gamepad2.dpad_right){
                     SettingPower2 = MenosSettingPower2;
                     Wait(200);
                 }
-                if (!gamepad2.dpad_right && !gamepad2.dpad_left){
+                else if (!gamepad2.dpad_right && !gamepad2.dpad_left){
                     SettingPower1 = MenosSettingPower1;
                     SettingPower2 = MenosSettingPower2;
                     Wait(200);
@@ -247,13 +250,13 @@ public class MotorConfig extends OpMode {
                     Wait(200);
                 }
 
-                if (gamepad1.dpad_right) {
+                else if (gamepad1.dpad_right) {
                     ServoELegal2.setPosition((SettingPosition2) * MaisouMenosServo);
                     SettingPosition2 = MaisSettingPosition2;
                     Wait(200);
                 }
 
-                if (!gamepad1.dpad_left && !gamepad1.dpad_right){
+                else if (!gamepad1.dpad_left && !gamepad1.dpad_right){
                     ServoELegal1.setPosition((SettingPosition1) * MaisouMenosServo);
                     ServoELegal2.setPosition((SettingPosition2) * MaisouMenosServo);
                     SettingPosition1 = MaisSettingPosition1;
@@ -267,12 +270,12 @@ public class MotorConfig extends OpMode {
                     Wait(200);
                 }
 
-                if (gamepad1.dpad_right) {
+                else if (gamepad1.dpad_right) {
                     SettingPosition2 = MaisSettingPosition2;
                     Wait(200);
                 }
 
-                if (!gamepad1.dpad_left && !gamepad2.dpad_right) {
+                else if (!gamepad1.dpad_left && !gamepad2.dpad_right) {
                     SettingPosition1 = MaisSettingPosition1;
                     SettingPosition2 = MaisSettingPosition2;
                     Wait(200);
@@ -311,12 +314,12 @@ public class MotorConfig extends OpMode {
                     Wait(200);
                 }
 
-                if (gamepad1.dpad_right) {
+                else if (gamepad1.dpad_right) {
                     SettingPosition2 = MenosSettingPosition2;
                     Wait(200);
                 }
 
-                if (!gamepad1.dpad_right && !gamepad1.dpad_left){
+                else if (!gamepad1.dpad_right && !gamepad1.dpad_left){
                     SettingPosition1 = MenosSettingPosition1;
                     SettingPosition2 = MenosSettingPosition2;
                     Wait(200);
@@ -416,9 +419,11 @@ public class MotorConfig extends OpMode {
 
                 MaisouMenosMotor = -1; // Calibra o sentido de rotação do motor, como é negativo roda no anti-horário
                 CalibradorMotor();
+
                 Aapertado = true;
                 MotorConfig1.setPower(-SettingPower1);
                 MotorConfig2.setPower(-SettingPower2);
+
                 Wait(200);
 
             }
@@ -525,6 +530,7 @@ public class MotorConfig extends OpMode {
         telemetry.addData("Para aumentar o falor do Poder configurado do Servo", "aperta Setinha Direita");
         telemetry.addData("Reverter a direção do servo", " aperte Setinha Baixo");
         telemetry.addData("----------------------------","-------------------------------------------------");
+        telemetry.update();
     }
     public void Wait(int milissecs){//função que implementa o tempo de espera
         try {
