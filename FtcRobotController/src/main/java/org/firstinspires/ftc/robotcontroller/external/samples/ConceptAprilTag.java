@@ -223,6 +223,7 @@ public class ConceptAprilTag extends LinearOpMode {
         // Step through the list of detections and display info for each one.
         for (AprilTagDetection detection : currentDetections) {
             if (detection instanceof AprilTagSingleDetection) {
+
                 AprilTagSingleDetection singleDet = (AprilTagSingleDetection) detection;
 
                 if (singleDet.metadata != null) {
