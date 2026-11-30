@@ -67,8 +67,8 @@ public class MotorConfig extends OpMode {
         SettingPower1 = 0.5; // potencia inicial do motores
         SettingPower2 = 0.5;
 
-        ServoELegal1.setPosition(0);
-        ServoELegal2.setPosition(0);
+        ServoELegal1.setPosition(0.5);
+        ServoELegal2.setPosition(0.5);
 
 
 
@@ -222,9 +222,14 @@ public class MotorConfig extends OpMode {
 
         if (gamepad2.dpad_down){
 
-            SettingPower1 = SettingPower2 = 0.5;
-            MotorConfig1.setPower(SettingPower1 * MaisouMenosMotor);
-            MotorConfig2.setPower(SettingPower2 * MaisouMenosMotor);
+            if (Aapertado || Yapertado) {
+                SettingPower1 = SettingPower2 = 0.5;
+                MotorConfig1.setPower(SettingPower1 * MaisouMenosMotor);
+                MotorConfig2.setPower(SettingPower2 * MaisouMenosMotor);
+            }
+            else {
+                SettingPower1 = SettingPower2 = 0.5;
+            }
             Wait(1000);
         }
 
@@ -329,11 +334,13 @@ public class MotorConfig extends OpMode {
         }
 
     if(gamepad1.dpad_down){
-
-        SettingPosition1 = SettingPosition2 = 0.5;
-        ServoELegal1.setPosition(SettingPosition1 * MaisouMenosServo);
-        ServoELegal2.setPosition(SettingPosition2 * MaisouMenosServo);
-
+        if (Xapertado){
+            SettingPosition1 = SettingPosition2 = 0.5;
+            ServoELegal1.setPosition(SettingPosition1 * MaisouMenosServo);
+            ServoELegal2.setPosition(SettingPosition2 * MaisouMenosServo);
+        } else {
+            SettingPosition1 = SettingPosition2 = 0.5;
+        }
         Wait(1000);
     }
     }
