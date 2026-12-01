@@ -44,7 +44,7 @@ public class Servo_Regulador extends OpMode {
     @Override
     public void loop() {
 
-        ServoAction(1);
+        ServoAction(0.5);
     }
 
     public void ServoAction(double PowerPos) {

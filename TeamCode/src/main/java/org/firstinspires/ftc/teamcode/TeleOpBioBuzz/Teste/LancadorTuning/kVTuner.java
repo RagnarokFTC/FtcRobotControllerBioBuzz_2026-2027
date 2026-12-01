@@ -1,13 +1,15 @@
 package org.firstinspires.ftc.teamcode.TeleOpBioBuzz.Teste.LancadorTuning;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+@TeleOp
 public class kVTuner extends OpMode {
-    public static double kV = 0.01;
-    public double kS = 0.18;
-    public double GoalRPM = 3200;
+    public static double kV = 0.001; // valor obtido: 0.000145
+    public double kS = 0.19;//0.18;
+    public double GoalRPM = 3800;
     double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01, 0.1 };
-    int incrementisIdx = 4;// esse valor será selecionado o númer que estiver na 4° posição, nesse caso o 0.001
+    int incrementisIdx = 3;// esse valor será selecionado o númer que estiver na 4° posição, nesse caso o 0.001
 
     LancadorTune lancador = new LancadorTune();
 
@@ -27,10 +29,10 @@ public class kVTuner extends OpMode {
         }
 
         if(gamepad2.a){
-            GoalRPM = 3200;
+            GoalRPM = 3800;
         }
         else if (gamepad2.b){
-            GoalRPM = 1500;
+            GoalRPM = 1900;
         }
         /*if (gamepad2.dpad_left){
             incrementisIdx = Math.min(incrementisIdx + 1, 6);

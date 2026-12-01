@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class LancadorTune {
     private DcMotorEx Lancador;
 
-    double kS = 0.18 , kV, kP;
+    double kS = 0.19 , kV = 0.000145, kP;
     final double TicksPerRotation = 28;
     final double GearRatio = 1;//Significa a redução do robô, como não temos é 1:1
     //É possível verificar o quão rapido esta nosso motor usando Lgiht-based sensor, Hall effect encoder

@@ -14,7 +14,6 @@ public class OpopBioBuzz extends OpMode {
     private IntakeBioBuzz intakeBioBuzz;
     private Servo_Regulador servoRegulador;
     private Lancador lancador;
-    private RampaPolen rampaPolen;
     private Barreira barreira;
     private ElapsedTime runtime = new ElapsedTime();
 
@@ -29,6 +28,7 @@ public class OpopBioBuzz extends OpMode {
         intakeBioBuzz = new IntakeBioBuzz(hardwareMap,gamepad2);
         servoRegulador = new Servo_Regulador(hardwareMap,gamepad2,telemetry);
         lancador = new Lancador(hardwareMap, gamepad2);
+        barreira = new Barreira(hardwareMap, gamepad2);
         runtime.reset();
     }
 
@@ -37,15 +37,17 @@ public class OpopBioBuzz extends OpMode {
         deadzone = 0.1;
         movimenthacao.Movimentar(deadzone, 0.6);
         intakeBioBuzz.controlIn(0.6);
-        servoRegulador.ServoAction(1);
+        servoRegulador.ServoAction(0.5);
         lancador.controlOut(0.8);
-
+        barreira.B_barreira(0.5);
 
         Telemetria();
     }
     public void Telemetria(){
         telemetry.addData("Gamepad1 = start + A", " Controla a movimentação do Robô");
+
         telemetry.addData("Gamepad2 = start + B", " Controla os mecanismos do robô");
+        telemetry.addData("RT = Lançador, LT = Intake", " A = ServoRegulador, LB = Reverse Intake, B = Barreira");
 
         telemetry.addLine();
 

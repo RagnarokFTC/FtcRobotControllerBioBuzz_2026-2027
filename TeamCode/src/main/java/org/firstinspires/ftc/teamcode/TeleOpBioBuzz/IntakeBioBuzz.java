@@ -54,6 +54,9 @@ public class IntakeBioBuzz extends OpMode {
         if (gamepad2.left_trigger > 0.3) { // Se o LT estiver pressionado
             Intake.setPower(PowUp); // O intake começa a girar
         }
+        else if(gamepad2.left_bumper){
+            Intake.setDirection(DcMotor.Direction.REVERSE);
+        }
         else { // Se o LT não estiver pressionado
             Intake.setPower(0);// O motor para e Breka
             Intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
