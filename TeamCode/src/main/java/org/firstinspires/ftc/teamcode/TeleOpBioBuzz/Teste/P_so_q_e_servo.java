@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.TeleOpBioBuzz.Teste;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Gamepad;
@@ -7,7 +8,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-
+@Disabled
 @TeleOp(name = "P_so_q_e_servo", group = "OpMode")
 public class P_so_q_e_servo  extends OpMode {
 

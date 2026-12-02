@@ -37,7 +37,7 @@ public class Servo_Regulador extends OpMode {
         ServoDireita.setDirection(Servo.Direction.REVERSE);
         ServoEsquerda.setDirection(Servo.Direction.FORWARD);
 
-        posicaoinicial = 0.0;
+        posicaoinicial = 0.5;
         A_pressionado = true;
     }
 

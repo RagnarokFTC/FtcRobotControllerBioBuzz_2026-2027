@@ -14,6 +14,7 @@ public class ArrayTest extends OpMode {
     private ElapsedTime timereset;
     private List motores;
     private DcMotor Motor1, Motor2, Motor3, Motor4;
+    double[] batatas = {1, 2,3 ,4, 5,6}; // assim que faz uma table
 
 
     @Override

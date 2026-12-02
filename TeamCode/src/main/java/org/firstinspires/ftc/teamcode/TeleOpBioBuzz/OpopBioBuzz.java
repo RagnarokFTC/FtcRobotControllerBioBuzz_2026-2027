@@ -37,7 +37,7 @@ public class OpopBioBuzz extends OpMode {
         deadzone = 0.1;
         movimenthacao.Movimentar(deadzone, 0.6);
         intakeBioBuzz.controlIn(0.6);
-        servoRegulador.ServoAction(0.5);
+        servoRegulador.ServoAction(0.7);
         lancador.controlOut(0.8);
         barreira.B_barreira(0.5);
 

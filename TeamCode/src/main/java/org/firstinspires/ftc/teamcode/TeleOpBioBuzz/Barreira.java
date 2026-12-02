@@ -17,7 +17,7 @@ public class Barreira extends OpMode {
     public Barreira(HardwareMap hardwareMap, Gamepad gamepad2){
         this.hardwareMap = hardwareMap;
         this.gamepad2 = gamepad2;
-
+        init();
     }
     @Override
     public void init() {
@@ -36,7 +36,7 @@ public class Barreira extends OpMode {
     public void B_barreira(double position){
         if (gamepad2.b && !gamepad2.start){
             if (!B_pressionado) {
-                barreira.setPosition(0.5);
+                barreira.setPosition(position);
                 B_pressionado = true;
 
             }else if (B_pressionado) {

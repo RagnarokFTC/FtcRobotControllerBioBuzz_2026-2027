@@ -106,10 +106,10 @@ public class Movimenthacao extends OpMode {
 
         max = Math.max(Math.abs(Y) + Math.abs(X) + Math.abs(G1RX_yaw), 1);
 
-        PMEF = Y + X + G1RX_yaw/ max;
-        PMET = Y - X + G1RX_yaw/ max;
-        PMDF = Y - X - G1RX_yaw/ max;
-        PMDT = Y + X - G1RX_yaw/ max;
+        PMEF = (Y + X + G1RX_yaw)/ max;
+        PMET = (Y - X + G1RX_yaw)/ max;
+        PMDF = (Y - X - G1RX_yaw)/ max;
+        PMDT = (Y + X - G1RX_yaw)/ max;
 
         if ((Math.abs(G1LY_axial) > deadzone) || (Math.abs(G1LX_lateral) > deadzone) || (Math.abs(G1RX_yaw) > deadzone)) {
             if (gamepad1.right_trigger > 0.1) {
