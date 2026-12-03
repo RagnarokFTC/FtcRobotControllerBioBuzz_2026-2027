@@ -14,7 +14,7 @@ public class OpopBioBuzz extends OpMode {
     private IntakeBioBuzz intakeBioBuzz;
     private Servo_Regulador servoRegulador;
     private Lancador lancador;
-    private Barreira barreira;
+    Barreira barreira = new Barreira();
     private ElapsedTime runtime = new ElapsedTime();
 
 
@@ -28,7 +28,7 @@ public class OpopBioBuzz extends OpMode {
         intakeBioBuzz = new IntakeBioBuzz(hardwareMap,gamepad2);
         servoRegulador = new Servo_Regulador(hardwareMap,gamepad2,telemetry);
         lancador = new Lancador(hardwareMap, gamepad2);
-        barreira = new Barreira(hardwareMap, gamepad2);
+        barreira.init(hardwareMap, gamepad2);
         runtime.reset();
     }
 

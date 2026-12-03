@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
  // "Invisibilizando" a programação no driver hub
-@TeleOp(name = "Intake", group = "OpMode")
+
 public class IntakeBioBuzz extends OpMode {
 
     // Declarando as variáveis como o motor e o gamepad
@@ -53,13 +53,20 @@ public class IntakeBioBuzz extends OpMode {
     public void controlIn(double PowUp) {
         if (gamepad2.left_trigger > 0.3) { // Se o LT estiver pressionado
             Intake.setPower(PowUp); // O intake começa a girar
-        }
-        else if(gamepad2.left_bumper){
+        } else if (gamepad2.left_bumper) {
             Intake.setDirection(DcMotor.Direction.REVERSE);
-        }
-        else { // Se o LT não estiver pressionado
+        } else { // Se o LT não estiver pressionado
             Intake.setPower(0);// O motor para e Breka
             Intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         }
+    }
+
+    public void SpinAUTO(double PowUp) {
+
+        Intake.setPower(PowUp); // O intake começa a girar
+    }
+    public void StopMotor(){
+        Intake.setPower(0);
+        Intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 }
