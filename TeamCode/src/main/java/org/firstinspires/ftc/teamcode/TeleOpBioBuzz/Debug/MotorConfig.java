@@ -49,7 +49,7 @@ public class MotorConfig extends OpMode {
 
 //Definindo booleans
         Aapertado = false;
-        Xapertado = true;
+        Xapertado = false;
         Yapertado = false;
 
         BapertadoMotor = false;

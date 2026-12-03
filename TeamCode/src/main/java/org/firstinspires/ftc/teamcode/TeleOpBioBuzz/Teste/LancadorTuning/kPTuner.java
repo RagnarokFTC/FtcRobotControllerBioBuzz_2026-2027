@@ -57,7 +57,7 @@ public class kPTuner extends OpMode {
 
         telemetry.addData("CurrentStep", "%.6f", CurrentStep);
         telemetry.addData("Index", incrementisIdx);
-        telemetry.addData("kV", "%.6f", kP);//vai mostra 6 casas decimais
+        telemetry.addData("kP", "%.6f", kP);//vai mostra 6 casas decimais
         telemetry.addData("Error", error);
         telemetry.addData("RPM", lancador.getRPM());
         telemetry.addData("TicksperSecond", lancador.getTicksPerSecond());

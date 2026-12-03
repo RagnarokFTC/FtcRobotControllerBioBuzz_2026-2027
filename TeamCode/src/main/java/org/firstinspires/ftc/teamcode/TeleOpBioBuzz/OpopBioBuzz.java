@@ -39,7 +39,7 @@ public class OpopBioBuzz extends OpMode {
         intakeBioBuzz.controlIn(0.6);
         servoRegulador.ServoAction(0.7);
         lancador.controlOut(0.8);
-        barreira.B_barreira(0.5);
+        barreira.B_barreira(0.7);
 
         Telemetria();
     }

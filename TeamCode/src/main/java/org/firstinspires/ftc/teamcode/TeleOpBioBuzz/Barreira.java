@@ -40,7 +40,7 @@ public class Barreira extends OpMode {
                 B_pressionado = true;
 
             }else if (B_pressionado) {
-                barreira.setPosition(0);
+                barreira.setPosition(0.5);
                 B_pressionado = false;
 
             }
