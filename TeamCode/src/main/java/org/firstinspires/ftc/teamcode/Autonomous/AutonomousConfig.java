@@ -1,37 +1,42 @@
 package org.firstinspires.ftc.teamcode.Autonomous;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 
-import org.firstinspires.ftc.teamcode.TeleOpBioBuzz.Barreira;
 import org.firstinspires.ftc.teamcode.TeleOpBioBuzz.IntakeBioBuzz;
 import org.firstinspires.ftc.teamcode.TeleOpBioBuzz.Lancador;
 import org.firstinspires.ftc.teamcode.TeleOpBioBuzz.Teste.LancadorTuning.LancadorTune;
 
-public class AutonomosRACA extends LinearOpMode {
+@Autonomous(name = "AutonomousConfig")
+public class AutonomousConfig extends LinearOpMode {
 
-    LancadorTune lancador = new LancadorTune();
-    Barreira barreira = new Barreira();
-    private IntakeBioBuzz intakeBioBuzz;
-
-
-    private DcMotor MDT, MDF, MET, MEF;
+    private Gamepad gamepad2;
 
     private IMU imu;
 
+    LancadorTune lancadortune = new LancadorTune();
+
+    private IntakeBioBuzz intakeBioBuzz;
+
     double ForwardTicksPerInch = 1.0 /0.002971975608700943;
     double StrafeTicksPerInch = 1.0/0.0030877067715952868;
+    private DcMotor MEF, MET, MDT, MDF;
 
     @Override
-    public void runOpMode() {
+    public void runOpMode(){
 
-        lancador.init(hardwareMap);
-        barreira.init(hardwareMap, gamepad2);
-        intakeBioBuzz = new IntakeBioBuzz(hardwareMap, gamepad2);
+        intakeBioBuzz = new IntakeBioBuzz(hardwareMap,gamepad2);
+        lancadortune.init(hardwareMap);
 
-        MEF = hardwareMap.get(DcMotor .class, "LeftDriveUp");
+
+        //this.hardwareMap = hardwareMap;
+
+        MEF = hardwareMap.get(DcMotor.class, "LeftDriveUp");
         MET = hardwareMap.get(DcMotor.class, "LeftDriveDown");
         MDF = hardwareMap.get(DcMotor.class, "RightDriveUp");
         MDT = hardwareMap.get(DcMotor.class, "RightDriveDown");
@@ -51,8 +56,7 @@ public class AutonomosRACA extends LinearOpMode {
         MET.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
 
-
-        imu = hardwareMap.get(IMU .class, "imu");
+        imu = hardwareMap.get(IMU.class, "imu");
 
         //Direção do ControlHub, ficar atento a isso
         RevHubOrientationOnRobot.LogoFacingDirection logoFacingDirection = RevHubOrientationOnRobot.LogoFacingDirection.LEFT;
@@ -63,33 +67,21 @@ public class AutonomosRACA extends LinearOpMode {
         imu.initialize(new IMU.Parameters(orientationOnRobot));
         imu.resetYaw();
 
-
-
         waitForStart();
 
-        while (opModeIsActive()){
+        while (opModeIsActive()) {
 
-            Lancamento(1000, 2000);
-            Forward(1,1,1,1, 26.8);
-            Strafe(-1,1,1,-1,51.9 );
+            Forward(0.5, 0.5, 0.5, 0.5, 26.8, -1);// -1 = frente, 1 = tras
+            Wait(300);
+            Strafe(0.6, 0.6, 0.6, 0.6, 51.8, 1);// -1 = esquerda, 1 = direita
+            Wait(300);
         }
 
     }
-    public void Lancamento(int MiliIntake, int MiliLaunch){
-        double targetRPM = 3800;
-
-        intakeBioBuzz.SpinAUTO(0.6);
-        Wait(MiliIntake);
-        lancador.SetMotorsRPM(3800);
-        Wait(MiliLaunch);
-
-        intakeBioBuzz.StopMotor();
-        lancador.StopMotors();
-    }
-    public void Forward(double PMDF, double PMEF, double PMDT, double PMET, double distanceINCH){
+    public void Forward(double PMDF, double PMEF, double PMDT, double PMET, double distanceINCH, int direction){
         double distanceTicks = distanceINCH * ForwardTicksPerInch;
 
-        if (MDT.getCurrentPosition() < distanceTicks){
+        if (MDT.getCurrentPosition() * direction  < distanceTicks){
             MDF.setPower(PMDF);
             MDT.setPower(PMDT);
             MEF.setPower(PMEF);
@@ -105,13 +97,16 @@ public class AutonomosRACA extends LinearOpMode {
             MDT.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             MEF.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             MET.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+            telemetry.addData("Distanceticks", distanceTicks);
+            telemetry.addData("AtualPosition",  MDT.getCurrentPosition());
         }
     }
 
-    public void Strafe(double PMDF, double PMEF, double PMDT, double PMET, double distanceINCH){
+    public void Strafe(double PMDF, double PMEF, double PMDT, double PMET, double distanceINCH, int direction){
         double distanceTicks = distanceINCH * StrafeTicksPerInch;
 
-        if ((MEF.getCurrentPosition() * -1) < distanceTicks){// -1 para reverter
+        if ((MEF.getCurrentPosition() * direction) < distanceTicks){// -1 para reverter
             MDF.setPower(PMDF);
             MDT.setPower(PMDT);
             MEF.setPower(PMEF);
@@ -127,8 +122,26 @@ public class AutonomosRACA extends LinearOpMode {
             MDT.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             MEF.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             MET.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+            telemetry.addData("Distanceticks", distanceTicks);
+            telemetry.addData("AtualPosition",  MEF.getCurrentPosition());
         }
     }
+    public void Lancamento(int MiliIntake, int MiliLaunch, double targetRPM){
+        targetRPM = 3800;
+
+        lancadortune.SetMotorsRPM(3800);
+        Wait(MiliLaunch);
+        intakeBioBuzz.SpinAUTO(0.6);
+        Wait(MiliIntake);
+
+        intakeBioBuzz.SpinAUTO(-0.6);
+        Wait(MiliIntake);
+
+        intakeBioBuzz.StopMotor();
+        lancadortune.StopMotors();
+    }
+
     public void Wait(int milissecs){//função que implementa o tempo de espera
         try {
             Thread.sleep(milissecs);

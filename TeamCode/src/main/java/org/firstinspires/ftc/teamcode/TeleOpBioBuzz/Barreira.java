@@ -26,14 +26,16 @@ public class Barreira  {
         B_pressionado = false;
     }
 
-    public void B_barreira(double position){
+    public void B_barreira(double positionF, double positionI ){
+
         if (gamepad2.b && !gamepad2.start){
             if (!B_pressionado) {
-                barreira.setPosition(position);
+                barreira.setPosition(positionF);
                 B_pressionado = true;
 
+
             }else if (B_pressionado) {
-                barreira.setPosition(0.5);
+                barreira.setPosition(positionI);
                 B_pressionado = false;
 
             }
@@ -47,3 +49,4 @@ public class Barreira  {
         barreira.setPosition(ComeBack);
     }
 }
+

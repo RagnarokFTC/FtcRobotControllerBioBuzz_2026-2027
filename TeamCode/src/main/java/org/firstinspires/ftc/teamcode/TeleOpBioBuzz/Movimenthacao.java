@@ -141,6 +141,7 @@ public class Movimenthacao extends OpMode {
     public void Telemetria(ElapsedTime tempopassado){
 
         telemetry.addData("Tempo passado: ", tempopassado.toString());
+        telemetry.addData("IMU", imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
 
         telemetry.addLine();
 

@@ -49,7 +49,7 @@ public class MotorConfig extends OpMode {
 
 //Definindo booleans
         Aapertado = false;
-        Xapertado = false;
+        Xapertado = true;
         Yapertado = false;
 
         BapertadoMotor = false;
@@ -67,8 +67,8 @@ public class MotorConfig extends OpMode {
         SettingPower1 = 0.5; // potencia inicial do motores
         SettingPower2 = 0.5;
 
-        ServoELegal1.setPosition(0.5);
-        ServoELegal2.setPosition(0.5);
+        ServoELegal1.setPosition(0.0);
+        ServoELegal2.setPosition(0.0);
 
 
 

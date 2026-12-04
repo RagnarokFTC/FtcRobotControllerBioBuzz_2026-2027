@@ -24,7 +24,7 @@ public class ServoVerify extends OpMode {
         ServoTeste0.setDirection(Servo.Direction.FORWARD);
         ServoTeste1.setDirection(Servo.Direction.REVERSE);
 
-        inicialPosition = 0.5;
+        inicialPosition = 0.0;
     }
 
     @Override

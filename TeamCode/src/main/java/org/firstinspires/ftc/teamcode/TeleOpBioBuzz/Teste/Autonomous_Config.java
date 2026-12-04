@@ -1,11 +1,13 @@
 package org.firstinspires.ftc.teamcode.TeleOpBioBuzz.Teste;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+@Disabled
 public class Autonomous_Config extends LinearOpMode {
 
     private DcMotor MDT, MDF, MET, MEF;
